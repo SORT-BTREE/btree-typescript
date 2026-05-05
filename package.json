@@ -1,6 +1,6 @@
 {
-  "name": "sorted-btree",
-  "version": "2.1.1",
+  "name": "sort-btree",
+  "version": "2.1.0",
   "description": "A sorted list of key-value pairs in a fast, typed in-memory B+ tree with a powerful API.",
   "sideEffects": false,
   "main": "b+tree.js",
@@ -28,7 +28,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/qwertie/btree-typescript.git"
+    "url": "git+https://github.com/SORT-BTREE/btree-typescript.git"
   },
   "keywords": [
     "B+",
@@ -46,9 +46,9 @@
   "author": "David Piepgrass",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/qwertie/btree-typescript/issues"
+    "url": "https://github.com/SORT-BTREE/btree-typescript/issues"
   },
-  "homepage": "https://github.com/qwertie/btree-typescript#readme",
+  "homepage": "https://github.com/SORT-BTREE/btree-typescript#readme",
   "devDependencies": {
     "@types/bintrees": "^1.0.2",
     "@types/collections": "^5.0.2",

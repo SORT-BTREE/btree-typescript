@@ -3,11 +3,11 @@ B+ tree
 
 B+ trees are ordered collections of key-value pairs, sorted by key.
 
-This is a fast B+ tree implementation, largely compatible with the standard Map, but with a much more diverse and powerful API. To use it, `import BTree from 'sorted-btree'`.
+This is a fast B+ tree implementation, largely compatible with the standard Map, but with a much more diverse and powerful API. To use it, `import BTree from 'sort-btree'`.
 
 `BTree` is faster and/or uses less memory than other popular JavaScript sorted trees (see Benchmarks). However, data structures in JavaScript tend to be slower than the built-in `Array` and `Map` data structures in typical cases, because the built-in data structures are mostly implemented in a faster language such as C++. Even so, if you have a large amount of data that you want to keep sorted, the built-in data structures will not serve you well, and `BTree` offers a variety of features like fast cloning and diffing, which the built-in types don't.
 
-Use `npm install sorted-btree` in a terminal to install it in your npm-based project.
+Use `npm install sort-btree` in a terminal to install it in your npm-based project.
 
 Features
 --------
@@ -102,13 +102,13 @@ The "scanning" methods (`forEach, forRange, editRange, deleteRange`) will normal
 The default export gives you the core tree and functionality; import `BTreeEx` to get an extended `BTreeEx` class with all the extra goodies:
 
 ```ts
-import BTreeEx from 'sorted-btree/extended';
+import BTreeEx from 'sort-btree/extended';
 ```
 
 Alternately, you can continue using `BTree` but import individual algorithms instead:
 
 ```ts
-import diffAgainst from 'sorted-btree/extended/diffAgainst';
+import diffAgainst from 'sort-btree/extended/diffAgainst';
 ```
 
 `BTreeEx` is a drop-in subclass of `BTree` that keeps advanced helpers on the instance, while the standalone `diffAgainst` entry point lets bundlers include only that function when you don't need the rest of the extended surface.
@@ -189,7 +189,7 @@ I have defined several kinds of interfaces along the read/write access dimension
 
 The `Sorted` interfaces extend the non-sorted interfaces with queries that only a sorted collection can perform efficiently, such as `minKey()` and `nextHigherKey(k)`. At minimum, sorted interfaces add methods `minKey`, `maxKey`, `nextHigherKey`, `nextLowerKey`, and `forRange`, plus iterators that return keys/values/pairs in sorted order and accept a `firstKey` parameter to control the starting point of iteration.
 
-**Note:** in sorted-btree ≤ v1.7.x, these interfaces have methods `nextHigherKey(key: K)` and `nextLowerKey(key: K)` which should be `nextHigherKey(key: K|undefined)` and `nextLowerKey(key: K|undefined)`. These signatures are changed in the next version.
+**Note:** in sort-btree ≤ v1.7.x, these interfaces have methods `nextHigherKey(key: K)` and `nextLowerKey(key: K)` which should be `nextHigherKey(key: K|undefined)` and `nextLowerKey(key: K|undefined)`. These signatures are changed in the next version.
 
 ### 3. Set versus map ###
 
@@ -293,37 +293,37 @@ Benchmarks (in milliseconds for integer keys/values)
 - "Sorted array" refers to `SortedArray<K,V>`, a wrapper class for an array of `[K,V]` pairs. Benchmark results were not gathered for sorted arrays with one million elements (it takes too long).
 - "Baseline algorithms" below are typically based on converting the B+ tree to an array (`toArray()`) and doing the operation in that array.
 
-### Insertions at random locations: sorted-btree vs the competition (millisec) ###
+### Insertions at random locations: sort-btree vs the competition (millisec) ###
 
-    1.16    Insert 1000 pairs in sorted-btree's BTree
-    0.39    Insert 1000 pairs in sorted-btree's BTree set (no values)
+    1.16    Insert 1000 pairs in sort-btree's BTree
+    0.39    Insert 1000 pairs in sort-btree's BTree set (no values)
     3.07    Insert 1000 pairs in collections' SortedMap
     2.44    Insert 1000 pairs in collections' SortedSet (no values)
     1.86    Insert 1000 pairs in functional-red-black-tree
     1.22    Insert 1000 pairs in bintrees' RBTree (no values)
     
-    3.25    Insert 10000 pairs in sorted-btree's BTree
-    2.31    Insert 10000 pairs in sorted-btree's BTree set (no values)
+    3.25    Insert 10000 pairs in sort-btree's BTree
+    2.31    Insert 10000 pairs in sort-btree's BTree set (no values)
     21.08   Insert 10000 pairs in collections' SortedMap
     12.66   Insert 10000 pairs in collections' SortedSet (no values)
     4.14    Insert 10000 pairs in functional-red-black-tree
     1.84    Insert 10000 pairs in bintrees' RBTree (no values)
     
-    37.29   Insert 100000 pairs in sorted-btree's BTree
-    27.88   Insert 100000 pairs in sorted-btree's BTree set (no values)
+    37.29   Insert 100000 pairs in sort-btree's BTree
+    27.88   Insert 100000 pairs in sort-btree's BTree set (no values)
     329.64  Insert 100000 pairs in collections' SortedMap
     206.27  Insert 100000 pairs in collections' SortedSet (no values)
     81.06   Insert 100000 pairs in functional-red-black-tree
     28.54   Insert 100000 pairs in bintrees' RBTree (no values)
     
-    625.89  Insert 1000000 pairs in sorted-btree's BTree
-    437.59  Insert 1000000 pairs in sorted-btree's BTree set (no values)
+    625.89  Insert 1000000 pairs in sort-btree's BTree
+    437.59  Insert 1000000 pairs in sort-btree's BTree set (no values)
     5673.62 Insert 1000000 pairs in collections' SortedMap
     3496.35 Insert 1000000 pairs in collections' SortedSet (no values)
     1892.51 Insert 1000000 pairs in functional-red-black-tree
     834.54  Insert 1000000 pairs in bintrees' RBTree (no values)
 
-### Insert in order, delete: sorted-btree vs the competition ###
+### Insert in order, delete: sort-btree vs the competition ###
 
     0.16    Insert 1000 sorted pairs in B+ tree
     0.14    Insert 1000 sorted keys in B+ tree set (no values)
@@ -381,7 +381,7 @@ Benchmarks (in milliseconds for integer keys/values)
     337.67  Delete every second item in functional-red-black-tree
     116.74  Delete every second item in bintrees' RBTree
 
-### Insertions at random locations: sorted-btree vs Array vs Map ###
+### Insertions at random locations: sort-btree vs Array vs Map ###
 
     0.16    Insert 1000 pairs in sorted array
     0.2     Insert 1000 pairs in B+ tree
@@ -399,7 +399,7 @@ Benchmarks (in milliseconds for integer keys/values)
     613.34  Insert 1000000 pairs in B+ tree
     133.13  Insert 1000000 pairs in ES6 Map (hashtable)
 
-### Insert in order, scan, delete: sorted-btree vs Array vs Map ###
+### Insert in order, scan, delete: sort-btree vs Array vs Map ###
 
     0.16    Insert 1000 sorted pairs in array
     0.27    Insert 1000 sorted pairs in B+ tree
@@ -718,10 +718,10 @@ Version history
 
 ### v2.1.0 ###
 
-- Introduced the new `sorted-btree/extended` entry point that holds `BTreeEx`. The default `sorted-btree` export stays lean (tree-shakable) while the extended build keeps parity with the old API surface.
+- Introduced the new `sort-btree/extended` entry point that holds `BTreeEx`. The default `sort-btree` export stays lean (tree-shakable) while the extended build keeps parity with the old API surface.
   - Thanks to Microsoft, Taylor Williams and Craig Macomber for these new features.
-- Added a dedicated `sorted-btree/extended/diffAgainst` entry so apps can import just the standalone diff helper without pulling in `BTreeEx`.
-- **Breaking change:** `diffAgainst` is no longer available on the default `BTree` export. Switch to `BTreeEx#diffAgainst` (imported from `sorted-btree/extended`) or the standalone `diffAgainst(treeA, treeB, ...)` helper to continue using the diff API.
+- Added a dedicated `sort-btree/extended/diffAgainst` entry so apps can import just the standalone diff helper without pulling in `BTreeEx`.
+- **Breaking change:** `diffAgainst` is no longer available on the default `BTree` export. Switch to `BTreeEx#diffAgainst` (imported from `sort-btree/extended`) or the standalone `diffAgainst(treeA, treeB, ...)` helper to continue using the diff API.
 - `checkValid` now has a parameter `checkOrdering = false` for more thorough checking
 
 ### v1.8.0 ###
